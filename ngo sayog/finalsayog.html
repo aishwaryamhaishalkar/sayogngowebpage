@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAYOG NGO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:Poppins;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+}
+
+/* FIX FOR NAV OVERLAP */
+section{
+  scroll-margin-top:100px;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  font-size:30px;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+nav a{
+  color:white;
+  margin:10px;
+  text-decoration:none;
+  font-weight:500;
+}
+nav a:hover{color:#7c3aed;}
+
+/* SECTION */
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:60px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+/* BUTTON */
+.btn{
+  padding:12px 25px;
+  background:linear-gradient(45deg,#2563eb,#7c3aed);
+  border:none;
+  border-radius:10px;
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+}
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(50px);transition:1s;}
+.show{opacity:1;transform:translateY(0);}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.gallery img{
+  width:250px;
+  border-radius:15px;
+  transition:0.4s;
+}
+.gallery img:hover{transform:scale(1.1);}
+
+/* COUNTER */
+.counter{font-size:40px;font-weight:bold;margin-top:10px;}
+
+/* PROGRESS BAR */
+#progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:5px;
+  background:#7c3aed;
+  width:0%;
+  z-index:2000;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px;
+  border-radius:50%;
+  font-size:24px;
+  color:white;
+}
+
+/* INPUT */
+input,textarea{
+  padding:10px;
+  margin:5px;
+  border-radius:5px;
+  border:none;
+  width:250px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">Loading...</div>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex; align-items:center; gap:10px;">
+  <img src="add.png" width="40">
+  <b>Sahyog NGO</b>
+</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#impact">Impact</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section class="section fade" id="home" style="
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.9)), url('hero-bg.jpg') center/cover no-repeat;
+">
+
+  <img src="hreo2.avif" width="260" 
+       style="border-radius:20px; margin-bottom:20px;">
+  
+<!-- HEADING -->
+  <h1 style="font-size:42px; margin-bottom:10px;">
+    With Everyone, For Everyone
+  </h1>
+
+  <p>
+    Sahyog is not just an organization — it is a movement built on compassion,
+    unity, and the belief that every human deserves a better life. We work tirelessly
+    to uplift underprivileged communities by providing education, food, and healthcare.
+  </p>
+
+  <p>
+    Our goal is to create a society where no child sleeps hungry,
+    no dream is limited by poverty, and every individual has the
+    opportunity to grow with dignity and hope.
+  </p>
+
+  <button class="btn" onclick="scrollToContact()">Donate Now</button>
+</section>
+
+<!-- ABOUT -->
+<section class="section fade" id="about" style="
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:40px;
+  text-align:left;
+">
+
+  <!-- IMAGE SIDE -->
+  <img src="about.webp" width="300" style="border-radius:15px; margin:20px;">
+  <!-- TEXT SIDE -->
+  <div style="flex:1; min-width:280px;">
+
+    <h1 style="margin-bottom:15px;">Who We Are</h1>
+
+    <p>
+      Sahyog is a non-profit organization driven by passionate individuals
+      who believe in making a difference. Our journey began with a simple idea:
+      helping those in need with kindness and consistency.
+    </p>
+
+    <p style="margin-top:10px;">
+      Over the years, we have grown into a strong network of volunteers,
+      donors, and supporters who contribute towards creating meaningful impact.
+      We focus on long-term change rather than short-term relief.
+    </p>
+
+    <p style="margin-top:10px;">
+      We aim to empower communities so they can stand independently,
+      breaking the cycle of poverty through education and awareness.
+    </p>
+
+  </div>
+  <!-- REALITY -->
+<section class="section fade">
+  <h1>The Reality</h1>
+<img src="raelity.webp" width="300" style="border-radius:15px; margin:20px;">
+  <p>
+    Millions of children around the world still lack access to basic education,
+    proper nutrition, and healthcare. Many families struggle daily just to survive.
+  </p>
+
+  <p>
+    Without intervention, these challenges continue across generations,
+    limiting opportunities and creating inequality.
+  </p>
+
+  <p>
+    This is where Sahyog steps in — to bring hope, support, and change.
+  </p>
+</section>
+
+<!-- IMPACT -->
+ <img src="impact.jpg" width="300" style="border-radius:15px; margin:20px;">
+<section class="section fade" id="impact">
+  <h1>Our Impact</h1>
+
+  <div class="counter" id="c1">0</div>
+  <p>Children Educated</p>
+
+  <div class="counter" id="c2">0</div>
+  <p>Meals Provided</p>
+
+  <div class="counter" id="c3">0</div>
+  <p>Lives Changed</p>
+</section>
+ <img src="add.png" width="300" style="border-radius:15px; margin:20px;">
+
+<!-- SERVICES -->
+<section class="section fade" id="services">
+
+  <h1>What We Do</h1>
+<img src="what.jpg" width="300" style="border-radius:15px; margin:20px;">
+  <p>
+    📚 We provide education support including books, scholarships,
+    and learning programs for children.
+  </p>
+
+  <p>
+    🍲 We organize food drives to ensure no one in our community
+    goes to bed hungry.
+  </p>
+
+  <p>
+    ❤️ We conduct healthcare camps offering free medical checkups,
+    medicines, and awareness programs.
+  </p>
+</section>
+<img src="img5.jpg" width="300" style="border-radius:15px; margin:20px; height:auto; width:60%" >
+
+<!-- GALLERY -->
+<section class="section fade" id="gallery">
+  <h1>Our Work</h1>
+
+  <div class="gallery">
+    <img src="imgfinal.jpg">
+    <img src="img2.jpg">
+    <img src="img3.png">
+    <img src="img4.png">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section fade" id="contact">
+  <h1>Contact Us</h1>
+
+  <p>📍 Kolhapur, Maharashtra, India</p>
+  <p>📞 +91 9876543210</p>
+  <p>📧 sahyog.ngo@gmail.com</p>
+
+  <input id="name" placeholder="Your Name">
+  <input id="email" placeholder="Your Email">
+  <textarea id="msg" placeholder="Message"></textarea>
+
+  <button class="btn" onclick="sendMail()">Send Message</button>
+  <!-- MAP -->
+  <iframe 
+    src="https://maps.google.com/maps?q=kolhapur&t=&z=13&ie=UTF8&iwloc=&output=embed"
+    width="100%" 
+    height="250"
+    style="border-radius:10px; margin-top:20px;">
+  </iframe>
+</section>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919876543210" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+
+// LOADER FIX
+window.onload = ()=>{
+  document.getElementById("loader").style.display="none";
+  animate("c1",8400);
+  animate("c2",2300000);
+  animate("c3",10000);
+}
+
+// FADE
+let sec=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+  sec.forEach(s=>{
+    if(s.getBoundingClientRect().top<window.innerHeight-100){
+      s.classList.add("show");
+    }
+  });
+});
+
+// COUNTER
+function animate(id,end){
+  let i=0;
+  let inter=setInterval(()=>{
+    i+=Math.ceil(end/100);
+    document.getElementById(id).innerText=i;
+    if(i>=end){
+      document.getElementById(id).innerText=end+"+";
+      clearInterval(inter);
+    }
+  },20);
+}
+
+// PROGRESS BAR
+window.onscroll=()=>{
+  let s=document.documentElement.scrollTop;
+  let h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById("progress").style.width=(s/h)*100+"%";
+}
+
+// EMAILJS (PUT YOUR KEY)
+(function(){ emailjs.init("YOUR_PUBLIC_KEY"); })();
+
+function sendMail(){
+  emailjs.send("SERVICE_ID","TEMPLATE_ID",{
+    from_name:document.getElementById("name").value,
+    message:document.getElementById("msg").value
+  }).then(()=>alert("Message Sent!"));
+}
+
+// SCROLL BUTTON
+function scrollToContact(){
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
